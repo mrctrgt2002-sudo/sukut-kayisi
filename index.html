@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sükut Kayısı | Doğal Kayısı — Siz Arayın, Biz Gelelim</title>
+<meta name="description" content="Sükut Natural Kayısı: gün kurusu, sarı kayısı ve daha fazlası. Siz arayın, biz gelelim; görün, tadın, beğenip alın. Tel: 0553 786 49 47">
+<meta property="og:title" content="Sükut Kayısı — Siz arayın, biz gelelim">
+<meta property="og:description" content="Doğal kayısı çeşitleri. Görün, tadın, beğenip alın. 0553 786 49 47">
+<meta name="theme-color" content="#1a0c04">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#140902; --bg2:#1f1006; --ink:#fff6ea; --mute:#d7bfa3; --apr:#ff9a2e; --apr2:#ffb85c; --deep:#e4691a;
+  --leaf:#7cc26a; --line:rgba(255,154,46,.22); --card:rgba(36,18,7,.72);
+  --head:'Fraunces',Georgia,serif; --body:'Nunito',system-ui,sans-serif; --mono:'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+#rain{position:fixed;inset:0;z-index:0}
+.glowbg{position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(255,154,46,.18),transparent 70%),radial-gradient(ellipse at center,transparent 40%,rgba(10,4,0,.85) 100%)}
+header,main,footer{position:relative;z-index:3}
+
+/* açılış */
+#intro{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;transition:opacity .6s,visibility .6s}
+#intro.done{opacity:0;visibility:hidden}
+#intro .big{width:130px;height:130px;animation:drop 1s cubic-bezier(.3,1.6,.5,1) both}
+#intro p{font:700 15px var(--mono);color:var(--apr);text-align:center;margin-top:18px;letter-spacing:2px;opacity:0;animation:fade .5s .6s forwards}
+@keyframes drop{0%{transform:translateY(-60vh) rotate(-90deg)}100%{transform:none}}
+@keyframes fade{to{opacity:1}}
+
+/* menü */
+header{position:sticky;top:0;backdrop-filter:blur(10px);background:rgba(20,9,2,.7);border-bottom:1px solid var(--line)}
+nav{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:12px 22px}
+.logo{display:flex;align-items:center;gap:10px;font:800 24px var(--head)}
+.logo svg{width:38px;height:38px}
+.logo small{display:block;font:700 10px var(--mono);color:var(--apr);letter-spacing:2px;margin-top:-4px}
+.links{display:flex;gap:24px;font-weight:700;color:var(--mute)}
+.links a:hover{color:var(--apr2)}
+.call{background:linear-gradient(135deg,var(--apr2),var(--deep));color:#2a1204;padding:10px 18px;border-radius:40px;font-weight:800;box-shadow:0 6px 24px rgba(255,154,46,.4)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--ink);padding:8px 12px;border-radius:10px;font-size:18px}
+
+/* hero */
+.hero{max-width:1200px;margin:auto;padding:80px 22px 60px;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;min-height:80vh}
+.tag{display:inline-block;font:600 13px var(--mono);color:var(--apr);border:1px solid var(--line);padding:6px 14px;border-radius:30px;margin-bottom:20px;background:rgba(255,154,46,.06)}
+h1{font:800 clamp(44px,7vw,86px)/1 var(--head);letter-spacing:-1.5px}
+h1 em{font-style:normal;background:linear-gradient(135deg,var(--apr2),var(--deep));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 24px rgba(255,154,46,.35))}
+.lead{font-size:20px;color:var(--mute);margin:24px 0 30px;max-width:540px}
+.lead b{color:var(--ink)}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:16px;font-weight:800;border:1px solid var(--line);transition:.2s;background:rgba(255,154,46,.06)}
+.btn svg{width:20px;height:20px}
+.btn.pri{background:linear-gradient(135deg,var(--apr2),var(--deep));color:#2a1204;border:none;box-shadow:0 10px 30px rgba(255,120,30,.45)}
+.btn:hover{transform:translateY(-3px)}
+.counter{display:flex;gap:28px;margin-top:38px}
+.counter div b{display:block;font:800 30px var(--head);color:var(--apr2)}
+.counter div span{font-size:14px;color:var(--mute)}
+.basket{position:relative;height:440px}
+.basket .bowl{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);width:360px}
+.basket .float{position:absolute;animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-16px) rotate(8deg)}}
+.bubble{position:absolute;right:0;top:20px;background:var(--ink);color:#2a1204;font-weight:800;padding:14px 18px;border-radius:20px 20px 4px 20px;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:bob 5s ease-in-out infinite}
+
+/* bölümler */
+section{max-width:1200px;margin:auto;padding:90px 22px}
+.eyebrow{font:600 13px var(--mono);color:var(--apr);margin-bottom:10px}
+h2{font:800 clamp(32px,4.5vw,52px)/1.08 var(--head);margin-bottom:14px}
+.sub{color:var(--mute);font-size:18px;max-width:640px;margin-bottom:44px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:26px;backdrop-filter:blur(6px);transition:.3s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-6px) rotate(-.4deg);border-color:var(--apr);box-shadow:0 18px 50px rgba(255,120,30,.2)}
+.card .pic{height:150px;display:grid;place-items:center;margin-bottom:14px;position:relative}
+.card .pic svg{width:120px;height:120px;transition:.5s;filter:drop-shadow(0 12px 18px rgba(0,0,0,.45))}
+.card:hover .pic svg{transform:rotate(-14deg) scale(1.08)}
+.card h3{font:800 24px var(--head)}
+.card .kind{font:600 12px var(--mono);color:var(--apr);margin-bottom:8px}
+.card p{color:var(--mute);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chips span{font-size:12px;font-weight:700;padding:4px 10px;border-radius:20px;background:rgba(255,154,46,.12);color:var(--apr2);border:1px solid var(--line)}
+.meter{margin-top:14px;font-size:13px;color:var(--mute)}
+.meter i{display:block;height:7px;border-radius:5px;background:rgba(255,255,255,.08);margin:4px 0 8px;overflow:hidden}
+.meter i b{display:block;height:100%;background:linear-gradient(90deg,var(--apr2),var(--deep));border-radius:5px;width:0;transition:width 1.2s}
+.card.in .meter i b{width:var(--w)}
+
+/* nasıl */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative}
+.flow .st{text-align:center;padding:30px 18px;border-radius:26px;background:var(--card);border:1px solid var(--line)}
+.flow .num{width:66px;height:66px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font:800 26px var(--head);color:#2a1204;background:radial-gradient(circle at 35% 30%,#ffd08a,#ff9a2e 55%,#d65f14);box-shadow:0 8px 24px rgba(255,120,30,.45)}
+.flow h3{font:800 22px var(--head);margin-bottom:6px}
+.flow p{color:var(--mute);font-size:15px}
+.bigcall{margin-top:40px;text-align:center;padding:40px 24px;border-radius:30px;border:1px dashed var(--apr);background:radial-gradient(ellipse at top,rgba(255,154,46,.18),rgba(36,18,7,.6))}
+.bigcall .num{font:800 clamp(34px,6vw,64px) var(--head);color:var(--apr2);display:block;margin:6px 0 18px}
+
+/* neden */
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.why div{padding:24px;border-radius:22px;background:var(--card);border:1px solid var(--line)}
+.why .ic{font-size:34px}
+.why h3{font:800 20px var(--head);margin:8px 0 4px}
+.why p{color:var(--mute);font-size:15px}
+
+/* süreç */
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:3px solid var(--apr);margin-top:20px}
+.timeline div{padding:26px 18px 0;position:relative}
+.timeline div::before{content:"";position:absolute;top:-11px;left:18px;width:18px;height:18px;border-radius:50%;background:var(--apr);box-shadow:0 0 0 6px rgba(255,154,46,.2)}
+.timeline small{font:600 12px var(--mono);color:var(--apr)}
+.timeline h3{font:800 20px var(--head);margin:4px 0}
+.timeline p{color:var(--mute);font-size:15px}
+
+/* oyun */
+.game{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}
+#catch{width:100%;height:340px;border-radius:26px;border:1px solid var(--line);background:linear-gradient(#24120700,#2a140a);cursor:none;touch-action:none}
+.score{font:800 46px var(--head);color:var(--apr2)}
+
+/* sipariş */
+.order{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+form{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:28px}
+label{display:block;font:600 12px var(--mono);color:var(--apr);margin:14px 0 6px}
+input,select,textarea{width:100%;background:#1a0b03;border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:12px 14px;font:16px var(--body)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--apr)}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#1a0b03;color:var(--apr2);font-size:22px;cursor:pointer}
+.qty input{text-align:center;font-weight:800}
+form .btn{width:100%;justify-content:center;margin-top:18px;cursor:pointer;font-size:16px}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.cbox{display:flex;align-items:center;gap:16px;padding:22px;border-radius:22px;background:var(--card);border:1px solid var(--line);margin-bottom:14px;transition:.2s}
+.cbox:hover{border-color:var(--apr);transform:translateX(4px)}
+.cbox .ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;flex:none}
+.cbox .ic svg{width:28px;height:28px;fill:#fff}
+.cbox small{font:600 12px var(--mono);color:var(--apr)}
+.cbox strong{display:block;font-size:20px}
+
+details{border:1px solid var(--line);border-radius:18px;padding:18px 22px;margin-bottom:12px;background:var(--card)}
+summary{cursor:pointer;font-weight:800;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::after{content:"+";color:var(--apr);font-size:22px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{color:var(--mute);margin-top:10px}
+
+footer{border-top:1px solid var(--line);padding:34px 22px 90px;text-align:center;color:var(--mute);background:rgba(20,9,2,.85)}
+footer .logo{justify-content:center;margin-bottom:8px}
+
+.fab{position:fixed;right:20px;bottom:20px;z-index:50;display:flex;flex-direction:column;gap:12px}
+.fab a{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;box-shadow:0 8px 26px rgba(0,0,0,.45)}
+.fab a svg{width:30px;height:30px;fill:#fff}
+.fab .tel{background:linear-gradient(135deg,var(--apr2),var(--deep));animation:ring 2.4s infinite}
+@keyframes ring{0%,80%,100%{transform:none}84%{transform:rotate(-12deg)}88%{transform:rotate(12deg)}92%{transform:rotate(-8deg)}96%{transform:rotate(6deg)}}
+
+.reveal{opacity:0;transform:translateY(30px);transition:.8s}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:40px;min-height:auto}
+  .basket{height:320px}.basket .bowl{width:270px}
+  .flow,.timeline{grid-template-columns:1fr 1fr}
+  .timeline{border-top:none}.timeline div{border-top:3px solid var(--apr);margin-top:20px}
+  .game,.order{grid-template-columns:1fr}
+  .links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--bg);padding:20px;border-bottom:1px solid var(--line)}
+  .links.open{display:flex}
+  .menu-btn{display:block}
+  .call{display:none}
+}
+@media (prefers-reduced-motion:reduce){#intro{display:none}}
+</style>
+</head>
+<body>
+
+<!-- kayısı şekli (tekrar kullanılır) -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <radialGradient id="ag" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffe0a6"/><stop offset=".35" stop-color="#ffab45"/><stop offset=".75" stop-color="#f07a1f"/><stop offset="1" stop-color="#c2520f"/></radialGradient>
+    <radialGradient id="ag2" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#d9884a"/><stop offset=".4" stop-color="#a0521f"/><stop offset="1" stop-color="#5a2a0c"/></radialGradient>
+    <radialGradient id="ag3" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff0b0"/><stop offset=".4" stop-color="#ffd055"/><stop offset="1" stop-color="#e09a1a"/></radialGradient>
+    <radialGradient id="blush" cx="70%" cy="65%" r="40%"><stop offset="0" stop-color="#e0401a" stop-opacity=".55"/><stop offset="1" stop-color="#e0401a" stop-opacity="0"/></radialGradient>
+    <symbol id="apricot" viewBox="0 0 100 100">
+      <path d="M50 18c-2-6 2-12 8-14-1 6-3 10-8 14z" fill="#6b3b17"/>
+      <path d="M54 16c10-10 26-8 30 0-10 6-22 6-30 0z" fill="#7cc26a"/><path d="M56 16c8-2 16-2 26 0" stroke="#4e8f3f" stroke-width="1.4" fill="none"/>
+      <ellipse cx="50" cy="58" rx="38" ry="36" fill="var(--fill,url(#ag))"/>
+      <ellipse cx="50" cy="58" rx="38" ry="36" fill="url(#blush)"/>
+      <path d="M50 24c-9 12-10 44 0 70" stroke="rgba(120,40,0,.35)" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="34" cy="42" rx="9" ry="6" fill="#fff" opacity=".45" transform="rotate(-30 34 42)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="intro"><div><svg class="big" viewBox="0 0 100 100"><use href="#apricot"/></svg><p>SÜKUT KAYISI</p></div></div>
+<canvas id="rain"></canvas>
+<div class="glowbg"></div>
+
+<header>
+  <nav>
+    <a href="#" class="logo"><svg viewBox="0 0 100 100"><use href="#apricot"/></svg><span>Sükut<small>NATURAL KAYISI</small></span></a>
+    <div class="links" id="links"><a href="#cesitler">Çeşitler</a><a href="#nasil">Siz Arayın</a><a href="#neden">Neden Biz</a><a href="#siparis">Sipariş</a><a href="#sss">SSS</a></div>
+    <a class="call" href="tel:+905537864947">📞 Hemen Ara</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menü">☰</button>
+  </nav>
+</header>
+
+<main>
+<div class="hero">
+  <div>
+    <span class="tag">// doğal • güneşte kurumuş • elle seçilmiş</span>
+    <h1>Siz arayın,<br><em>biz gelelim!</em></h1>
+    <p class="lead">Kayısıyı ayağınıza getiriyoruz. <b>Görün, tadına bakın, beğenirseniz alın.</b> Sükut'un doğal kayısıları sofranıza aracısız gelsin.</p>
+    <div class="btns">
+      <a class="btn pri" href="tel:+905537864947"><svg viewBox="0 0 24 24" fill="#2a1204"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>0553 786 49 47</a>
+      <a class="btn" href="#cesitler">Çeşitleri gör</a>
+    </div>
+    <div class="counter">
+      <div><b>6+</b><span>kayısı çeşidi</span></div>
+      <div><b>%100</b><span>doğal</span></div>
+      <div><b>Kapıda</b><span>görüp alın</span></div>
+    </div>
+  </div>
+  <div class="basket" id="basket">
+    <div class="bubble">Bi' tadına bak! 😋</div>
+    <svg class="float" style="left:12%;top:8%;width:90px;animation-delay:-1s" viewBox="0 0 100 100"><use href="#apricot"/></svg>
+    <svg class="float" style="right:16%;top:26%;width:70px;animation-delay:-2.5s;--fill:url(#ag2)" viewBox="0 0 100 100"><use href="#apricot"/></svg>
+    <svg class="float" style="left:40%;top:0;width:60px;animation-delay:-.5s;--fill:url(#ag3)" viewBox="0 0 100 100"><use href="#apricot"/></svg>
+    <svg class="bowl" viewBox="0 0 360 230">
+      <g>
+        <use href="#apricot" x="40" y="20" width="110" height="110"/>
+        <use href="#apricot" x="125" y="0" width="120" height="120"/>
+        <use href="#apricot" x="215" y="22" width="105" height="105"/>
+        <use href="#apricot" x="85" y="55" width="100" height="100" style="--fill:url(#ag2)"/>
+        <use href="#apricot" x="175" y="58" width="100" height="100" style="--fill:url(#ag3)"/>
+      </g>
+      <path d="M10 120h340c-10 70-70 105-170 105S20 190 10 120z" fill="#7a4317"/>
+      <path d="M10 120h340" stroke="#a75c22" stroke-width="10" stroke-linecap="round"/>
+      <path d="M40 150c40 12 240 12 280 0M60 180c40 10 200 10 240 0" stroke="#5e3010" stroke-width="5" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>
+</div>
+
+<section id="cesitler" class="reveal">
+  <div class="eyebrow">01 // kayısı çeşitleri</div>
+  <h2>Hangi kayısıyı seversiniz?</h2>
+  <p class="sub">Her damağa bir kayısı var. Çeşitlerimizi tanıyın; hangisini istediğinizi söyleyin, getirelim tadına bakın.</p>
+  <div class="grid">
+    <div class="card"><div class="pic"><svg viewBox="0 0 100 100" style="--fill:url(#ag2)"><use href="#apricot"/></svg></div>
+      <div class="kind">KURU • KÜKÜRTSÜZ</div><h3>Gün Kurusu</h3>
+      <p>Hiçbir işlem görmeden güneşte kurur. Koyu kahve rengi, yoğun ve doğal tatlılığıyla en sevilen kayısı.</p>
+      <div class="chips"><span>Kükürtsüz</span><span>Koyu renk</span><span>Atıştırmalık</span></div>
+      <div class="meter">Tatlılık<i><b style="--w:95%"></b></i>Yumuşaklık<i><b style="--w:80%"></b></i></div></div>
+    <div class="card"><div class="pic"><svg viewBox="0 0 100 100"><use href="#apricot"/></svg></div>
+      <div class="kind">KURU • SARI</div><h3>Sarı Kayısı</h3>
+      <p>Parlak turuncu rengini koruyan, iri ve dolgun kuru kayısı. Sofraya, tatlılara ve hediyelik kutulara.</p>
+      <div class="chips"><span>Parlak renk</span><span>İri boy</span><span>Hediyelik</span></div>
+      <div class="meter">Tatlılık<i><b style="--w:80%"></b></i>Yumuşaklık<i><b style="--w:90%"></b></i></div></div>
+    <div class="card"><div class="pic"><svg viewBox="0 0 100 100" style="--fill:url(#ag3)"><use href="#apricot"/></svg></div>
+      <div class="kind">ÇEŞİT</div><h3>Hacıhaliloğlu</h3>
+      <p>Kurutmalık kayısının kralı. Şeker oranı yüksek, eti dolgun; kuru kayısıda en çok aranan çeşit.</p>
+      <div class="chips"><span>Kurutmalık</span><span>Yüksek şeker</span><span>Dolgun et</span></div>
+      <div class="meter">Tatlılık<i><b style="--w:98%"></b></i>Aroma<i><b style="--w:92%"></b></i></div></div>
+    <div class="card"><div class="pic"><svg viewBox="0 0 100 100"><use href="#apricot"/></svg></div>
+      <div class="kind">ÇEŞİT</div><h3>Kabaaşı</h3>
+      <p>İri taneli, sulu ve aromalı. Hem taze hem kuru olarak keyifle yenen, lezzeti bol bir çeşit.</p>
+      <div class="chips"><span>İri tane</span><span>Sulu</span><span>Taze & kuru</span></div>
+      <div class="meter">Tatlılık<i><b style="--w:85%"></b></i>Sululuk<i><b style="--w:90%"></b></i></div></div>
+    <div class="card"><div class="pic"><svg viewBox="0 0 100 100" style="--fill:url(#ag3)"><use href="#apricot"/></svg></div>
+      <div class="kind">ÇEŞİT</div><h3>Soğancı</h3>
+      <p>Dengeli tatlı-ekşi tadıyla kurutmaya da sofraya da uygun, hoş kokulu bir kayısı.</p>
+      <div class="chips"><span>Dengeli tat</span><span>Kokulu</span><span>Çok amaçlı</span></div>
+      <div class="meter">Tatlılık<i><b style="--w:78%"></b></i>Aroma<i><b style="--w:88%"></b></i></div></div>
+    <div class="card"><div class="pic"><svg viewBox="0 0 100 100"><use href="#apricot"/></svg></div>
+      <div class="kind">ÇEŞİT</div><h3>Hasanbey</h3>
+      <p>Al yanaklı, çok sulu ve mis kokulu. Taze yemek için en lezzetli sofralık kayısılardan.</p>
+      <div class="chips"><span>Sofralık</span><span>Al yanak</span><span>Mis koku</span></div>
+      <div class="meter">Tatlılık<i><b style="--w:90%"></b></i>Sululuk<i><b style="--w:96%"></b></i></div></div>
+  </div>
+  <p class="note" style="margin-top:20px">Çeşitler mevsime ve stoğa göre değişebilir. Güncel çeşit ve fiyat için arayın.</p>
+</section>
+
+<section id="nasil" class="reveal">
+  <div class="eyebrow">02 // siz arayın, biz gelelim</div>
+  <h2>Görmeden almayın, tadına bakın.</h2>
+  <p class="sub">Kayısıyı kapınıza getiriyoruz; beğenirseniz alırsınız. Bu kadar basit.</p>
+  <div class="flow">
+    <div class="st"><div class="num">1</div><h3>Siz arayın</h3><p>Hangi kayısıdan, ne kadar istediğinizi söyleyin.</p></div>
+    <div class="st"><div class="num">2</div><h3>Biz gelelim</h3><p>Uygun bir saatte kayısıları size getirelim.</p></div>
+    <div class="st"><div class="num">3</div><h3>Bakın, tadın</h3><p>Rengine bakın, tadına bakın, kendiniz karar verin.</p></div>
+    <div class="st"><div class="num">4</div><h3>Beğenip alın</h3><p>Beğendiğiniz kadar alın, afiyetle yiyin.</p></div>
+  </div>
+  <div class="bigcall">
+    <div class="eyebrow">HEMEN ARAYIN</div>
+    <a class="num" href="tel:+905537864947">0553 786 49 47</a>
+    <div class="btns" style="justify-content:center">
+      <a class="btn pri" href="tel:+905537864947">📞 Ara, gelelim</a>
+      <a class="btn" href="https://instagram.com/sukutnaturalkayisi44" target="_blank" rel="noopener">📸 @sukutnaturalkayisi44</a>
+    </div>
+  </div>
+</section>
+
+<section id="neden" class="reveal">
+  <div class="eyebrow">03 // neden sükut?</div>
+  <h2>Doğal, temiz, aracısız.</h2>
+  <div class="why">
+    <div><div class="ic">☀️</div><h3>Güneşte kurur</h3><p>Kayısılar bol güneşte, doğal yollarla kurutulur.</p></div>
+    <div><div class="ic">🤲</div><h3>Elle seçilir</h3><p>Tek tek ayıklanır; sadece güzel taneler size gelir.</p></div>
+    <div><div class="ic">🚚</div><h3>Ayağınıza gelir</h3><p>Siz arayın, kayısıyı kapınıza getirelim.</p></div>
+    <div><div class="ic">👀</div><h3>Görüp alırsınız</h3><p>Önce bakın ve tadın; beğenmezseniz almayın.</p></div>
+    <div><div class="ic">🌿</div><h3>Doğal ürün</h3><p>Gün kurusu kayısıda katkı ve kükürt yok.</p></div>
+    <div><div class="ic">🎁</div><h3>Hediyelik paket</h3><p>Sevdiklerinize kayısı göndermek için paketleme.</p></div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="eyebrow">04 // dalından sofraya</div>
+  <h2>Kayısının yolculuğu</h2>
+  <div class="timeline">
+    <div><small>YAZ</small><h3>Hasat</h3><p>Olgunlaşan kayısılar dalından toplanır.</p></div>
+    <div><small>GÜNEŞ</small><h3>Kurutma</h3><p>Sergilerde güneşte, doğal yolla kurutulur.</p></div>
+    <div><small>EL EMEĞİ</small><h3>Ayıklama</h3><p>Taneler tek tek seçilir, boylarına ayrılır.</p></div>
+    <div><small>SOFRA</small><h3>Size gelir</h3><p>Arayın; görün, tadın, beğenip alın.</p></div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="eyebrow">05 // mola</div>
+  <div class="game">
+    <div>
+      <h2>Kayısı yakala! 🧺</h2>
+      <p class="sub" style="margin-bottom:16px">Sepeti fareyle ya da parmağınla kaydır, düşen kayısıları yakala. Kurtları yakalama!</p>
+      <div class="score"><span id="score">0</span> kayısı</div>
+      <p class="note">Rekor: <span id="best">0</span></p>
+    </div>
+    <canvas id="catch"></canvas>
+  </div>
+</section>
+
+<section id="siparis" class="reveal">
+  <div class="eyebrow">06 // sipariş & iletişim</div>
+  <h2>Ne kadar kayısı lazım?</h2>
+  <p class="sub">Formu doldurun, mesajınız hazır olsun; telefonla da arayabilirsiniz.</p>
+  <div class="order">
+    <div>
+      <a class="cbox" href="tel:+905537864947"><div class="ic" style="background:linear-gradient(135deg,#ffb85c,#e4691a)"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></div><div><small>TELEFON</small><strong>0553 786 49 47</strong></div></a>
+      <a class="cbox" href="https://wa.me/905537864947" target="_blank" rel="noopener"><div class="ic" style="background:#25d366"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></div><div><small>WHATSAPP</small><strong>0553 786 49 47</strong></div></a>
+      <a class="cbox" href="https://instagram.com/sukutnaturalkayisi44" target="_blank" rel="noopener"><div class="ic" style="background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af)"><svg viewBox="0 0 24 24"><path d="M12 7.3A4.7 4.7 0 1 0 16.7 12 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 3-3 3 3 0 0 1-3 3zm6-7.9a1.1 1.1 0 1 1-1.1-1.1A1.1 1.1 0 0 1 18 7.1zM21.9 7a5.4 5.4 0 0 0-1.5-3.8A5.4 5.4 0 0 0 16.6 1.7C15.1 1.6 8.9 1.6 7.4 1.7a5.4 5.4 0 0 0-3.8 1.5A5.4 5.4 0 0 0 2.1 7c-.1 1.5-.1 7.7 0 9.2a5.4 5.4 0 0 0 1.5 3.8 5.4 5.4 0 0 0 3.8 1.5c1.5.1 7.7.1 9.2 0a5.4 5.4 0 0 0 3.8-1.5 5.4 5.4 0 0 0 1.5-3.8c.1-1.5.1-7.7 0-9.2z"/></svg></div><div><small>INSTAGRAM</small><strong>@sukutnaturalkayisi44</strong></div></a>
+    </div>
+    <form id="form">
+      <label for="ad">ADINIZ</label><input id="ad" required placeholder="Ad Soyad">
+      <label for="tur">KAYISI ÇEŞİDİ</label>
+      <select id="tur"><option>Gün Kurusu</option><option>Sarı Kayısı</option><option>Hacıhaliloğlu</option><option>Kabaaşı</option><option>Soğancı</option><option>Hasanbey</option><option>Karar veremedim, getirin bakalım</option></select>
+      <label>MİKTAR (KG)</label>
+      <div class="qty"><button type="button" id="minus">−</button><input id="kg" value="1" inputmode="numeric"><button type="button" id="plus">+</button></div>
+      <label for="adres">SEMT / ADRES</label><input id="adres" placeholder="Nereye gelelim?">
+      <button class="btn pri" type="submit">WhatsApp'tan gönder</button>
+      <p class="note">Bilgileriniz hiçbir yere kaydedilmez; mesaj WhatsApp'ta açılır, siz gönderirsiniz.</p>
+    </form>
+  </div>
+</section>
+
+<section id="sss" class="reveal">
+  <div class="eyebrow">07 // sss</div>
+  <h2>Merak edilenler</h2>
+  <div style="max-width:820px">
+    <details><summary>Gelip göstermeniz için bir ücret var mı?</summary><p>Arayın, bölgenizi ve ne kadar istediğinizi konuşalım; gelme detaylarını telefonda netleştirelim.</p></details>
+    <details><summary>Beğenmezsem almak zorunda mıyım?</summary><p>Hayır. Önce görün ve tadına bakın; beğenirseniz alırsınız.</p></details>
+    <details><summary>Gün kurusu ile sarı kayısı arasındaki fark ne?</summary><p>Gün kurusu kükürtlenmeden doğal yolla kurur, bu yüzden koyu renklidir. Sarı kayısı rengini koruması için kurutma sırasında kükürtlenir.</p></details>
+    <details><summary>Kayısıyı nasıl saklamalıyım?</summary><p>Kuru kayısıyı ağzı kapalı bir kapta, serin ve kuru bir yerde saklayın. Uzun süre saklamak için buzdolabı da uygundur.</p></details>
+    <details><summary>Fiyatlar ne kadar?</summary><p>Fiyat çeşide, boya ve mevsime göre değişir. Güncel fiyat için 0553 786 49 47'yi arayın.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <a href="#" class="logo"><svg viewBox="0 0 100 100" style="width:34px;height:34px"><use href="#apricot"/></svg><span>Sükut<small>NATURAL KAYISI</small></span></a>
+  <p>Siz arayın, biz gelelim. Görün, tadın, beğenip alın.</p>
+  <p style="margin-top:8px"><a href="tel:+905537864947">📞 0553 786 49 47</a> • <a href="https://instagram.com/sukutnaturalkayisi44" target="_blank" rel="noopener">📸 @sukutnaturalkayisi44</a></p>
+  <p style="margin-top:8px;font-size:13px">© <span id="yil"></span> Sükut Kayısı</p>
+</footer>
+
+<div class="fab">
+  <a class="tel" href="tel:+905537864947" aria-label="Ara"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const PHONE = '905537864947';
+
+// açılış
+addEventListener('load', () => setTimeout(() => $('intro').classList.add('done'), 1300));
+setTimeout(() => $('intro').classList.add('done'), 3500);
+
+// kayısı sprite'ları (canvas için)
+function makeApricot(size, pal) {
+  const c = document.createElement('canvas'); c.width = c.height = size * 2;
+  const x = c.getContext('2d'); const r = size * .78, cx = size, cy = size * 1.12;
+  x.save(); x.translate(cx, cy);
+  const g = x.createRadialGradient(-r * .35, -r * .4, r * .1, 0, 0, r * 1.05);
+  g.addColorStop(0, pal[0]); g.addColorStop(.4, pal[1]); g.addColorStop(.8, pal[2]); g.addColorStop(1, pal[3]);
+  x.fillStyle = g; x.beginPath(); x.ellipse(0, 0, r, r * .95, 0, 0, Math.PI * 2); x.fill();
+  const b = x.createRadialGradient(r * .4, r * .3, 0, r * .4, r * .3, r * .6);
+  b.addColorStop(0, 'rgba(220,60,20,.45)'); b.addColorStop(1, 'rgba(220,60,20,0)');
+  x.fillStyle = b; x.fill();
+  x.strokeStyle = 'rgba(110,40,0,.35)'; x.lineWidth = size * .05; x.lineCap = 'round';
+  x.beginPath(); x.moveTo(0, -r * .9); x.quadraticCurveTo(-r * .3, 0, 0, r * .95); x.stroke();
+  x.fillStyle = 'rgba(255,255,255,.45)'; x.beginPath(); x.ellipse(-r * .42, -r * .42, r * .22, r * .13, -.6, 0, Math.PI * 2); x.fill();
+  x.fillStyle = '#7cc26a'; x.beginPath(); x.ellipse(r * .35, -r * 1.02, r * .42, r * .16, -.35, 0, Math.PI * 2); x.fill();
+  x.strokeStyle = '#6b3b17'; x.lineWidth = size * .06; x.beginPath(); x.moveTo(0, -r * .92); x.lineTo(r * .08, -r * 1.2); x.stroke();
+  x.restore(); return c;
+}
+const PALS = [['#ffe0a6', '#ffab45', '#f07a1f', '#c2520f'], ['#d9884a', '#a0521f', '#7a3a12', '#4a2008'], ['#fff0b0', '#ffd055', '#f0a020', '#c27a10']];
+const SPR = []; for (const s of [14, 22, 34, 56]) for (const p of PALS) SPR.push({ s, img: makeApricot(s, p) });
+
+// arka plan: matrix gibi yağan kayısılar + oynayan büyük kayısılar
+(function () {
+  const c = $('rain'), x = c.getContext('2d');
+  let w, h, cols, drops, bouncers = [], mouse = { x: -999, y: -999 };
+  const COL = 46;
+  function size() {
+    w = c.width = innerWidth; h = c.height = innerHeight;
+    cols = Math.ceil(w / COL);
+    drops = Array.from({ length: cols }, () => ({ y: Math.random() * -h, v: 1.2 + Math.random() * 2.4, k: Math.random() * 3 | 0, trail: [] }));
+    const n = Math.min(14, Math.round(w / 110));
+    bouncers = Array.from({ length: n }, () => newBouncer());
+  }
+  function newBouncer() {
+    const sp = SPR.filter(s => s.s >= 34)[Math.random() * 6 | 0];
+    return { x: Math.random() * w, y: Math.random() * h * .6, vx: (Math.random() - .5) * 2, vy: Math.random() * 2, a: Math.random() * 6, va: (Math.random() - .5) * .05, sp, sq: 1 };
+  }
+  addEventListener('resize', size); size();
+  addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+  addEventListener('pointerdown', e => {
+    if (e.target.closest('a,button,input,select,textarea,#catch,summary')) return;
+    for (let i = 0; i < 6; i++) { const b = newBouncer(); b.x = e.clientX; b.y = e.clientY; b.vx = (Math.random() - .5) * 12; b.vy = -Math.random() * 10 - 3; b.life = 260; bouncers.push(b); }
+  });
+  const small = SPR.filter(s => s.s === 14);
+  function frame() {
+    x.fillStyle = 'rgba(20,9,2,.22)'; x.fillRect(0, 0, w, h);
+    // matrix sütunları
+    for (let i = 0; i < cols; i++) {
+      const d = drops[i];
+      d.y += d.v * 2.2;
+      const sp = small[d.k].img;
+      x.globalAlpha = .9; x.drawImage(sp, i * COL + 9, d.y, 28, 28);
+      x.globalAlpha = 1;
+      if (d.y > h + 40) { d.y = -40 - Math.random() * h * .5; d.v = 1.2 + Math.random() * 2.4; d.k = Math.random() * 3 | 0; }
+    }
+    // oynayan kayısılar
+    for (let i = bouncers.length - 1; i >= 0; i--) {
+      const b = bouncers[i], R = b.sp.s * .8;
+      b.vy += .18; b.x += b.vx; b.y += b.vy; b.a += b.va + b.vx * .01;
+      const dx = b.x - mouse.x, dy = b.y - mouse.y, dd = dx * dx + dy * dy;
+      if (dd < 140 * 140) { const f = (140 - Math.sqrt(dd)) / 140; b.vx += dx / Math.sqrt(dd + 1) * f * 1.6; b.vy += dy / Math.sqrt(dd + 1) * f * 1.6; }
+      if (b.y > h - R) { b.y = h - R; b.vy = -Math.abs(b.vy) * .78 - 6 - Math.random() * 3; b.sq = .7; b.vx += (Math.random() - .5) * 2; }
+      if (b.x < R) { b.x = R; b.vx = Math.abs(b.vx); } if (b.x > w - R) { b.x = w - R; b.vx = -Math.abs(b.vx); }
+      b.vx *= .995; b.sq += (1 - b.sq) * .15;
+      x.save(); x.translate(b.x, b.y); x.rotate(b.a); x.scale(2 - b.sq, b.sq);
+      x.globalAlpha = b.life ? Math.min(1, b.life / 60) : .85;
+      x.drawImage(b.sp.img, -b.sp.s, -b.sp.s * 1.12);
+      x.restore();
+      if (b.life !== undefined && --b.life <= 0) bouncers.splice(i, 1);
+    }
+    x.globalAlpha = 1;
+    requestAnimationFrame(frame);
+  }
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) frame();
+})();
+
+// kayısı yakala oyunu
+(function () {
+  const c = $('catch'), x = c.getContext('2d');
+  let w, h, bx, items = [], score = 0, best = 0, t = 0, run = false;
+  try { best = +localStorage.getItem('sukut_best') || 0; } catch (e) {}
+  $('best').textContent = best;
+  function size() { const r = c.getBoundingClientRect(); w = c.width = r.width * devicePixelRatio; h = c.height = r.height * devicePixelRatio; bx = w / 2; }
+  size(); addEventListener('resize', size);
+  const move = e => { const r = c.getBoundingClientRect(); bx = (e.clientX - r.left) * devicePixelRatio; run = true; };
+  c.addEventListener('pointermove', move); c.addEventListener('pointerdown', move);
+  const sp = SPR.filter(s => s.s === 34);
+  function basket(cx) {
+    const y = h - 60 * devicePixelRatio, bw = 120 * devicePixelRatio;
+    x.fillStyle = '#7a4317'; x.beginPath(); x.moveTo(cx - bw / 2, y); x.lineTo(cx + bw / 2, y); x.lineTo(cx + bw * .38, y + 46 * devicePixelRatio); x.lineTo(cx - bw * .38, y + 46 * devicePixelRatio); x.fill();
+    x.strokeStyle = '#a75c22'; x.lineWidth = 8 * devicePixelRatio; x.lineCap = 'round'; x.beginPath(); x.moveTo(cx - bw / 2, y); x.lineTo(cx + bw / 2, y); x.stroke();
+    return { y, bw };
+  }
+  function loop() {
+    t++;
+    x.clearRect(0, 0, w, h);
+    if (!run) {
+      x.fillStyle = '#ffb85c'; x.font = `800 ${22 * devicePixelRatio}px Nunito, sans-serif`; x.textAlign = 'center';
+      x.fillText('Başlamak için buraya dokun 👆', w / 2, h / 2);
+    }
+    if (run && t % 38 === 0) items.push({ x: Math.random() * (w - 60) + 30, y: -40, v: (2.2 + Math.random() * 2 + score * .04) * devicePixelRatio, bad: Math.random() < .16, a: 0 });
+    const B = basket(bx);
+    for (let i = items.length - 1; i >= 0; i--) {
+      const it = items[i]; it.y += it.v; it.a += .05;
+      if (it.bad) { x.font = `${36 * devicePixelRatio}px serif`; x.textAlign = 'center'; x.fillText('🐛', it.x, it.y); }
+      else { x.save(); x.translate(it.x, it.y); x.rotate(it.a); const s = sp[i % 3]; x.drawImage(s.img, -34 * devicePixelRatio / 1.2, -34 * devicePixelRatio / 1.2, 56 * devicePixelRatio, 56 * devicePixelRatio); x.restore(); }
+      if (it.y > B.y - 10 && it.y < B.y + 30 && Math.abs(it.x - bx) < B.bw / 2) {
+        if (it.bad) score = Math.max(0, score - 3); else score++;
+        $('score').textContent = score;
+        if (score > best) { best = score; $('best').textContent = best; try { localStorage.setItem('sukut_best', best); } catch (e) {} }
+        items.splice(i, 1); continue;
+      }
+      if (it.y > h + 40) items.splice(i, 1);
+    }
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+// kart barlarının dolması, görünme animasyonu
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); e.target.querySelectorAll('.card').forEach(c => c.classList.add('in')); } }), { threshold: .12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// sipariş formu
+$('minus').onclick = () => $('kg').value = Math.max(1, (+$('kg').value || 1) - 1);
+$('plus').onclick = () => $('kg').value = (+$('kg').value || 0) + 1;
+$('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const t = `Merhaba Sükut Kayısı, ben ${$('ad').value}.\nÇeşit: ${$('tur').value}\nMiktar: ${$('kg').value} kg\nAdres/semt: ${$('adres').value}\nGelip gösterebilir misiniz?`;
+  window.open('https://wa.me/' + PHONE + '?text=' + encodeURIComponent(t), '_blank');
+});
+
+// menü, yıl
+$('menuBtn').onclick = () => $('links').classList.toggle('open');
+document.querySelectorAll('#links a').forEach(a => a.onclick = () => $('links').classList.remove('open'));
+$('yil').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
