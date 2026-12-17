@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sükut Kayısı | Doğal Kayısı — Siz Arayın, Biz Gelelim</title>
-<meta name="description" content="Sükut Natural Kayısı: gün kurusu, sarı kayısı ve daha fazlası. Siz arayın, biz gelelim; görün, tadın, beğenip alın. Tel: 0553 786 49 47">
+<meta name="description" content="Sükut Natural Kayısı: kayısı alım ve satımı. Satacak kayısınız varsa yerinize gelip alalım, alacaksanız kapınıza getirelim. Tel: 0553 786 49 47">
 <meta property="og:title" content="Sükut Kayısı — Siz arayın, biz gelelim">
 <meta property="og:description" content="Doğal kayısı çeşitleri. Görün, tadın, beğenip alın. 0553 786 49 47">
 <meta name="theme-color" content="#1a0c04">
@@ -21,7 +21,7 @@
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.6;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-#rain{position:fixed;inset:0;z-index:0}
+#rain,#play{position:fixed;inset:0;z-index:0;pointer-events:none}#rain{opacity:.6}#play{z-index:1}
 .glowbg{position:fixed;inset:0;z-index:1;pointer-events:none;
   background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(255,154,46,.18),transparent 70%),radial-gradient(ellipse at center,transparent 40%,rgba(10,4,0,.85) 100%)}
 header,main,footer{position:relative;z-index:3}
@@ -95,6 +95,17 @@ h2{font:800 clamp(32px,4.5vw,52px)/1.08 var(--head);margin-bottom:14px}
 .flow p{color:var(--mute);font-size:15px}
 .bigcall{margin-top:40px;text-align:center;padding:40px 24px;border-radius:30px;border:1px dashed var(--apr);background:radial-gradient(ellipse at top,rgba(255,154,46,.18),rgba(36,18,7,.6))}
 .bigcall .num{font:800 clamp(34px,6vw,64px) var(--head);color:var(--apr2);display:block;margin:6px 0 18px}
+
+.tabs{display:inline-flex;gap:6px;padding:6px;border-radius:40px;background:var(--card);border:1px solid var(--line);margin-bottom:26px;flex-wrap:wrap}
+.tabs button{border:none;background:transparent;color:var(--mute);font:800 16px var(--body);padding:12px 20px;border-radius:30px;cursor:pointer;transition:.2s}
+.tabs button.act{background:linear-gradient(135deg,var(--apr2),var(--deep));color:#2a1204;box-shadow:0 6px 20px rgba(255,120,30,.4)}
+.pane{display:none;animation:paneIn .5s}.pane.act{display:block}
+@keyframes paneIn{from{opacity:0;transform:translateY(14px)}}
+.pane-lead{font-size:19px;color:var(--mute);max-width:780px;margin-bottom:24px}.pane-lead b{color:var(--ink)}
+.buyinfo{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:22px}
+.buyinfo div{padding:24px;border-radius:22px;background:var(--card);border:1px solid var(--line)}
+.buyinfo h4{font:800 20px var(--head);color:var(--apr2);margin-bottom:10px}
+.buyinfo ul{list-style:none}.buyinfo li{padding:4px 0;color:var(--mute)}.buyinfo li::before{content:"✓ ";color:var(--leaf);font-weight:800}
 
 /* neden */
 .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
@@ -187,13 +198,13 @@ footer .logo{justify-content:center;margin-bottom:8px}
 </svg>
 
 <div id="intro"><div><svg class="big" viewBox="0 0 100 100"><use href="#apricot"/></svg><p>SÜKUT KAYISI</p></div></div>
-<canvas id="rain"></canvas>
+<canvas id="rain"></canvas><canvas id="play"></canvas>
 <div class="glowbg"></div>
 
 <header>
   <nav>
     <a href="#" class="logo"><svg viewBox="0 0 100 100"><use href="#apricot"/></svg><span>Sükut<small>NATURAL KAYISI</small></span></a>
-    <div class="links" id="links"><a href="#cesitler">Çeşitler</a><a href="#nasil">Siz Arayın</a><a href="#neden">Neden Biz</a><a href="#siparis">Sipariş</a><a href="#sss">SSS</a></div>
+    <div class="links" id="links"><a href="#cesitler">Çeşitler</a><a href="#nasil">Alım & Satım</a><a href="#neden">Neden Biz</a><a href="#siparis">Sipariş</a><a href="#sss">SSS</a></div>
     <a class="call" href="tel:+905537864947">📞 Hemen Ara</a>
     <button class="menu-btn" id="menuBtn" aria-label="Menü">☰</button>
   </nav>
@@ -204,7 +215,7 @@ footer .logo{justify-content:center;margin-bottom:8px}
   <div>
     <span class="tag">// doğal • güneşte kurumuş • elle seçilmiş</span>
     <h1>Siz arayın,<br><em>biz gelelim!</em></h1>
-    <p class="lead">Kayısıyı ayağınıza getiriyoruz. <b>Görün, tadına bakın, beğenirseniz alın.</b> Sükut'un doğal kayısıları sofranıza aracısız gelsin.</p>
+    <p class="lead"><b>Kayısı alıyor, kayısı satıyoruz.</b> Satacak kayısınız varsa yerinize gelip alalım; kayısı alacaksanız kapınıza getirelim, <b>görün, tadın, beğenip alın.</b></p>
     <div class="btns">
       <a class="btn pri" href="tel:+905537864947"><svg viewBox="0 0 24 24" fill="#2a1204"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>0553 786 49 47</a>
       <a class="btn" href="#cesitler">Çeşitleri gör</a>
@@ -212,7 +223,7 @@ footer .logo{justify-content:center;margin-bottom:8px}
     <div class="counter">
       <div><b>6+</b><span>kayısı çeşidi</span></div>
       <div><b>%100</b><span>doğal</span></div>
-      <div><b>Kapıda</b><span>görüp alın</span></div>
+      <div><b>Alım</b><span>& satım</span></div>
     </div>
   </div>
   <div class="basket" id="basket">
@@ -275,20 +286,50 @@ footer .logo{justify-content:center;margin-bottom:8px}
 </section>
 
 <section id="nasil" class="reveal">
-  <div class="eyebrow">02 // siz arayın, biz gelelim</div>
-  <h2>Görmeden almayın, tadına bakın.</h2>
-  <p class="sub">Kayısıyı kapınıza getiriyoruz; beğenirseniz alırsınız. Bu kadar basit.</p>
-  <div class="flow">
-    <div class="st"><div class="num">1</div><h3>Siz arayın</h3><p>Hangi kayısıdan, ne kadar istediğinizi söyleyin.</p></div>
-    <div class="st"><div class="num">2</div><h3>Biz gelelim</h3><p>Uygun bir saatte kayısıları size getirelim.</p></div>
-    <div class="st"><div class="num">3</div><h3>Bakın, tadın</h3><p>Rengine bakın, tadına bakın, kendiniz karar verin.</p></div>
-    <div class="st"><div class="num">4</div><h3>Beğenip alın</h3><p>Beğendiğiniz kadar alın, afiyetle yiyin.</p></div>
+  <div class="eyebrow">02 // siz arayın, biz gelelim • alım & satım</div>
+  <h2>Kayısı alıyoruz, kayısı satıyoruz.</h2>
+  <p class="sub">Elinizde kayısı mı var, yoksa sofranıza kayısı mı lazım? Hangisi olursa olsun tek telefon yeter: <b style="color:var(--ink)">siz arayın, biz gelelim.</b></p>
+
+  <div class="tabs" id="tabs">
+    <button class="act" data-t="al">🧺 Kayısınızı alalım</button>
+    <button data-t="sat">🏠 Kapınıza getirelim</button>
   </div>
+
+  <div class="pane act" id="pane-al">
+    <p class="pane-lead">Üretici misiniz, bahçeniz ya da elinizde kuru kayısı mı var? <b>Aracıya, pazara uğraşmayın.</b> Arayın; yerinize gelelim, malınızı görelim, tartalım ve anlaştığımız fiyattan alalım.</p>
+    <div class="flow">
+      <div class="st"><div class="num">1</div><h3>Siz arayın</h3><p>Çeşidi, miktarı ve nerede olduğunu söyleyin.</p></div>
+      <div class="st"><div class="num">2</div><h3>Biz gelelim</h3><p>Bahçenize, deponuza ya da evinize gelelim.</p></div>
+      <div class="st"><div class="num">3</div><h3>Bakalım, tartalım</h3><p>Malın rengine, kurumasına, boyuna birlikte bakalım; gözünüzün önünde tartalım.</p></div>
+      <div class="st"><div class="num">4</div><h3>Anlaşıp alalım</h3><p>Fiyatta el sıkışalım, kayısınızı yerinden alalım.</p></div>
+    </div>
+    <div class="buyinfo">
+      <div><h4>Neler alıyoruz?</h4><ul><li>Gün kurusu kayısı</li><li>Sarı (kükürtlü) kuru kayısı</li><li>Hacıhaliloğlu, Kabaaşı, Soğancı ve diğer çeşitler</li><li>Az ya da çok, her miktar için arayın</li></ul></div>
+      <div><h4>Fiyatı ne belirler?</h4><ul><li>Kayısının çeşidi ve boyu</li><li>Kuruma durumu ve temizliği</li><li>Rengi ve tane bütünlüğü</li><li>Güncel piyasa fiyatı</li></ul></div>
+      <div><h4>Neden bize satmalısınız?</h4><ul><li>Aracı yok, yerinizden alım</li><li>Tartı gözünüzün önünde</li><li>Fiyat açık ve net konuşulur</li><li>Taşıma derdi bizde</li></ul></div>
+    </div>
+  </div>
+
+  <div class="pane" id="pane-sat">
+    <p class="pane-lead">Kayısı mı alacaksınız? <b>Görmeden almayın.</b> Arayın; seçtiğiniz kayısıları getirelim, rengine bakın, tadına bakın, beğenirseniz alın.</p>
+    <div class="flow">
+      <div class="st"><div class="num">1</div><h3>Siz arayın</h3><p>Hangi kayısıdan, ne kadar istediğinizi söyleyin.</p></div>
+      <div class="st"><div class="num">2</div><h3>Biz gelelim</h3><p>Uygun bir saatte kayısıları size getirelim.</p></div>
+      <div class="st"><div class="num">3</div><h3>Bakın, tadın</h3><p>Rengine bakın, tadına bakın, kendiniz karar verin.</p></div>
+      <div class="st"><div class="num">4</div><h3>Beğenip alın</h3><p>Beğendiğiniz kadar alın; perakende de toptan da olur.</p></div>
+    </div>
+    <div class="buyinfo">
+      <div><h4>Kimlere satıyoruz?</h4><ul><li>Evine kayısı alanlar</li><li>Kuruyemişçi ve marketler</li><li>Pastane, restoran ve kafeler</li><li>Toplu ve hediyelik siparişler</li></ul></div>
+      <div><h4>Nasıl satıyoruz?</h4><ul><li>Kilo ile, istediğiniz kadar</li><li>Toptan alımlarda özel fiyat</li><li>Hediyelik paketleme</li><li>Kapıda görüp beğenerek alım</li></ul></div>
+    </div>
+  </div>
+
   <div class="bigcall">
-    <div class="eyebrow">HEMEN ARAYIN</div>
+    <div class="eyebrow">ALIM & SATIM İÇİN HEMEN ARAYIN</div>
     <a class="num" href="tel:+905537864947">0553 786 49 47</a>
     <div class="btns" style="justify-content:center">
       <a class="btn pri" href="tel:+905537864947">📞 Ara, gelelim</a>
+      <a class="btn" href="https://wa.me/905537864947?text=Merhaba%20S%C3%BCkut%20Kay%C4%B1s%C4%B1%2C%20elimde%20satmak%20istedi%C4%9Fim%20kay%C4%B1s%C4%B1%20var." target="_blank" rel="noopener">🧺 Kayısımı satmak istiyorum</a>
       <a class="btn" href="https://instagram.com/sukutnaturalkayisi44" target="_blank" rel="noopener">📸 @sukutnaturalkayisi44</a>
     </div>
   </div>
@@ -333,7 +374,7 @@ footer .logo{justify-content:center;margin-bottom:8px}
 
 <section id="siparis" class="reveal">
   <div class="eyebrow">06 // sipariş & iletişim</div>
-  <h2>Ne kadar kayısı lazım?</h2>
+  <h2>Alacak mısınız, satacak mısınız?</h2>
   <p class="sub">Formu doldurun, mesajınız hazır olsun; telefonla da arayabilirsiniz.</p>
   <div class="order">
     <div>
@@ -343,6 +384,8 @@ footer .logo{justify-content:center;margin-bottom:8px}
     </div>
     <form id="form">
       <label for="ad">ADINIZ</label><input id="ad" required placeholder="Ad Soyad">
+      <label for="islem">NE YAPMAK İSTİYORSUNUZ?</label>
+      <select id="islem"><option>Kayısı almak istiyorum</option><option>Kayısı satmak istiyorum</option></select>
       <label for="tur">KAYISI ÇEŞİDİ</label>
       <select id="tur"><option>Gün Kurusu</option><option>Sarı Kayısı</option><option>Hacıhaliloğlu</option><option>Kabaaşı</option><option>Soğancı</option><option>Hasanbey</option><option>Karar veremedim, getirin bakalım</option></select>
       <label>MİKTAR (KG)</label>
@@ -358,6 +401,9 @@ footer .logo{justify-content:center;margin-bottom:8px}
   <div class="eyebrow">07 // sss</div>
   <h2>Merak edilenler</h2>
   <div style="max-width:820px">
+    <details><summary>Elimdeki kayısıyı size satabilir miyim?</summary><p>Evet. Arayın; çeşidini ve miktarını söyleyin, yerinize gelip kayısınıza bakalım, tartalım ve fiyatta anlaşırsak alalım.</p></details>
+    <details><summary>Az miktarda kayısı da alıyor musunuz?</summary><p>Miktar ne olursa olsun arayın; konuşalım, uygunsa gelip alalım.</p></details>
+    <details><summary>Kayısıyı hangi fiyattan alıyorsunuz?</summary><p>Fiyat; çeşide, boya, kuruma durumuna ve güncel piyasaya göre değişir. Malı birlikte görüp açıkça konuşuruz.</p></details>
     <details><summary>Gelip göstermeniz için bir ücret var mı?</summary><p>Arayın, bölgenizi ve ne kadar istediğinizi konuşalım; gelme detaylarını telefonda netleştirelim.</p></details>
     <details><summary>Beğenmezsem almak zorunda mıyım?</summary><p>Hayır. Önce görün ve tadına bakın; beğenirseniz alırsınız.</p></details>
     <details><summary>Gün kurusu ile sarı kayısı arasındaki fark ne?</summary><p>Gün kurusu kükürtlenmeden doğal yolla kurur, bu yüzden koyu renklidir. Sarı kayısı rengini koruması için kurutma sırasında kükürtlenir.</p></details>
@@ -409,11 +455,11 @@ const SPR = []; for (const s of [14, 22, 34, 56]) for (const p of PALS) SPR.push
 
 // arka plan: matrix gibi yağan kayısılar + oynayan büyük kayısılar
 (function () {
-  const c = $('rain'), x = c.getContext('2d');
+  const c = $('rain'), x = c.getContext('2d'), c2 = $('play'), x2 = c2.getContext('2d');
   let w, h, cols, drops, bouncers = [], mouse = { x: -999, y: -999 };
   const COL = 46;
   function size() {
-    w = c.width = innerWidth; h = c.height = innerHeight;
+    w = c.width = c2.width = innerWidth; h = c.height = c2.height = innerHeight;
     cols = Math.ceil(w / COL);
     drops = Array.from({ length: cols }, () => ({ y: Math.random() * -h, v: 1.2 + Math.random() * 2.4, k: Math.random() * 3 | 0, trail: [] }));
     const n = Math.min(14, Math.round(w / 110));
@@ -441,7 +487,8 @@ const SPR = []; for (const s of [14, 22, 34, 56]) for (const p of PALS) SPR.push
       x.globalAlpha = 1;
       if (d.y > h + 40) { d.y = -40 - Math.random() * h * .5; d.v = 1.2 + Math.random() * 2.4; d.k = Math.random() * 3 | 0; }
     }
-    // oynayan kayısılar
+    // oynayan kayısılar (izsiz katman)
+    x2.clearRect(0, 0, w, h);
     for (let i = bouncers.length - 1; i >= 0; i--) {
       const b = bouncers[i], R = b.sp.s * .8;
       b.vy += .18; b.x += b.vx; b.y += b.vy; b.a += b.va + b.vx * .01;
@@ -450,13 +497,13 @@ const SPR = []; for (const s of [14, 22, 34, 56]) for (const p of PALS) SPR.push
       if (b.y > h - R) { b.y = h - R; b.vy = -Math.abs(b.vy) * .78 - 6 - Math.random() * 3; b.sq = .7; b.vx += (Math.random() - .5) * 2; }
       if (b.x < R) { b.x = R; b.vx = Math.abs(b.vx); } if (b.x > w - R) { b.x = w - R; b.vx = -Math.abs(b.vx); }
       b.vx *= .995; b.sq += (1 - b.sq) * .15;
-      x.save(); x.translate(b.x, b.y); x.rotate(b.a); x.scale(2 - b.sq, b.sq);
-      x.globalAlpha = b.life ? Math.min(1, b.life / 60) : .85;
-      x.drawImage(b.sp.img, -b.sp.s, -b.sp.s * 1.12);
-      x.restore();
+      x2.save(); x2.translate(b.x, b.y); x2.rotate(b.a); x2.scale(2 - b.sq, b.sq);
+      x2.globalAlpha = b.life ? Math.min(1, b.life / 60) : .5;
+      x2.drawImage(b.sp.img, -b.sp.s, -b.sp.s * 1.12);
+      x2.restore();
       if (b.life !== undefined && --b.life <= 0) bouncers.splice(i, 1);
     }
-    x.globalAlpha = 1;
+    x2.globalAlpha = 1;
     requestAnimationFrame(frame);
   }
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) frame();
@@ -514,8 +561,15 @@ $('minus').onclick = () => $('kg').value = Math.max(1, (+$('kg').value || 1) - 1
 $('plus').onclick = () => $('kg').value = (+$('kg').value || 0) + 1;
 $('form').addEventListener('submit', e => {
   e.preventDefault();
-  const t = `Merhaba Sükut Kayısı, ben ${$('ad').value}.\nÇeşit: ${$('tur').value}\nMiktar: ${$('kg').value} kg\nAdres/semt: ${$('adres').value}\nGelip gösterebilir misiniz?`;
+  const sat = $('islem').value.includes('satmak');
+  const t = `Merhaba Sükut Kayısı, ben ${$('ad').value}.\n${$('islem').value}.\nÇeşit: ${$('tur').value}\nMiktar: ${$('kg').value} kg\nAdres/semt: ${$('adres').value}\n${sat ? 'Gelip kayısıma bakabilir misiniz?' : 'Gelip gösterebilir misiniz?'}`;
   window.open('https://wa.me/' + PHONE + '?text=' + encodeURIComponent(t), '_blank');
+});
+
+// alım / satım sekmeleri
+document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('act', x === b));
+  document.querySelectorAll('.pane').forEach(p => p.classList.toggle('act', p.id === 'pane-' + b.dataset.t));
 });
 
 // menü, yıl
